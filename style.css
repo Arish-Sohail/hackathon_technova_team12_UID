@@ -1,0 +1,122 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:sans-serif;
+}
+body{
+    background:white;
+    color:black;
+    line-height:1.5;
+}
+header{
+    background:#34495e;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+header h1{
+    margin-bottom:11px;
+}
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 11px;
+    padding:7px 13px;
+    background:#34495e;
+    border-radius:4px;
+}
+nav a:hover{
+    background:grey;
+}
+.banner{
+    background-image: url('image.png');
+    text-align:center;
+    padding:51px 21px;
+    color: white;
+}
+
+.banner h2{
+    margin-bottom:10px;
+    color:white;
+}
+
+.container{
+    width:90%;
+    margin:20px auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    margin-top:15px;
+    margin-bottom:20px;
+}
+
+table, th, td{
+    border:1px solid black;
+}
+th{
+    background:rgb(173, 173, 173);
+}
+th, td{
+    padding:10px;
+    text-align:center;
+}
+form{
+    background:white;
+    padding:20px;
+    border:1px solid grey;
+    margin-top:20px;
+}
+input,
+select,
+textarea,
+button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:1px solid grey;
+    border-radius:4px;
+}
+
+button{
+    background:grey;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1f2d3a;
+}
+
+.error{
+    color:red;
+    margin-top:10px;
+}
+
+.success{
+    color:green;
+    margin-top:10px;
+}
+.card{
+    background:white;
+    border:1px solid #ccc;
+    padding:15px;
+    margin-top:15px;
+}
+
+footer{
+    background:#2c3e50;
+    color:white;
+    text-align:center;
+    padding:12px;
+    margin-top:20px;
+}
+@media screen and (max-width: 768px) {
+    body {
+      background-color: lightblue;
+    }
+  }

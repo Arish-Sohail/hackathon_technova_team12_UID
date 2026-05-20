@@ -1,0 +1,270 @@
+
+<html >
+<head>
+    <title>Events - Tech Nova 2026</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>TECH-NOVA 2026</h1>
+
+    <nav>
+        <a href="index.html">HOME</a>
+
+        <a href="events.html">EVENTS</a>
+
+        <a href="feedback.html">FEEDBACK</a>
+
+    </nav>
+</header>
+
+<div class="container">
+
+<h2>List of the events</h2>
+
+<table>
+
+    <tr>
+
+        <th>ID</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Date and time</th>
+        <th>Venue of the event</th>
+        <th>Fees</th>
+        <th>Status</th>
+    </tr>
+
+    <tr>
+        <td>E101</td>
+        <td>Hackathon</td>
+        <td>Coding</td>
+        <td>12 feb 9AM</td>
+        <td>lab 1</td>
+        <td>200</td>
+        <td>Open</td>
+
+    </tr>
+
+
+    <tr>
+
+        <td>E102</td>
+        <td>Paper Presentation</td>
+        <td>Technical</td>
+        <td>12 feb 11AM</td>
+        <td>hall A</td>
+        <td>100</td>
+        <td>Open</td>
+
+    </tr>
+
+    <tr>
+        <td>E103</td>
+        <td>Quiz</td>
+        <td>General</td>
+        <td>12 feb 1PM</td>
+        <td>room 202A</td>
+        <td>50</td>
+        <td>closed</td>
+    </tr>
+
+    <tr>
+        <td>E104</td>
+        <td>Robotics</td>
+        <td>Hardware</td>
+        <td>13 feb 10AM</td>
+        <td>lab-2</td>
+        <td>250</td>
+        <td>Open</td>
+    </tr>
+
+    <tr>
+
+        <td>E105</td>
+        <td>Web Design</td>
+        <td>Design</td>
+        <td>13 feb 2PM</td>
+        <td>lab-3</td>
+        <td>150</td>
+        <td>Open</td>
+
+    </tr>
+</table>
+
+
+
+<h2>Student-registrations</h2>
+
+
+
+<form id="regForm">
+<input type="text" id="name" placeholder="Student name">
+<input type="email" id="email" placeholder="e-mail">
+<input type="text" id="mobile" placeholder="mobile number (10-digits)">
+<input type="text" id="regno" placeholder="Regestration Number (eg: WE345,OC250)">
+
+<select id="event">
+
+    <option value="">Select event</option>
+
+    <option value="Hackathon">Hackathon</option>
+    <option value="Paper Presentation">Paper Presentation</option>
+    <option value="Quiz">Quiz</option>
+    <option value="Robotics">Robotics</option>
+    <option value="Web Design">Web design</option>
+
+</select>
+
+<select id="ptype">
+
+    <option value="">Participation Type</option>
+    <option value="Individual">Individual</option>
+    <option value="Team">Team</option>
+
+</select>
+
+
+<input type="text" id="teamname" placeholder="Team name">
+
+<input type="number" id="teamsize" placeholder="Team size">
+
+<button type="submit">Register now</button>
+
+</form>
+
+<p id="message"></p>
+
+<h3>Total Registrations: <span id="count">0</span></h3>
+
+<div id="participants"></div>
+
+</div>
+
+<footer>
+    <p>Contact: tech2nova2026@gmail.com</p>
+</footer>
+
+<script>
+
+let registrations = [];
+let count = 0;
+
+document.getElementById("regForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let name = document.getElementById("name").value.trim();
+let email = document.getElementById("email").value.trim();
+let mobile = document.getElementById("mobile").value.trim();
+let regno = document.getElementById("regno").value.trim();
+let event = document.getElementById("event").value;
+let ptype = document.getElementById("ptype").value;
+let teamname = document.getElementById("teamname").value.trim();
+let teamsize = document.getElementById("teamsize").value;
+
+let msg = document.getElementById("message");
+
+msg.innerHTML = "";
+msg.className = "";
+
+let regPattern = /^[A-Z]{2}[0-9]{3}$/;
+
+let mobilePattern = /^[0-9]{10}$/;
+
+if(name.length < 3){
+    showError("Invalid name Entered!!");
+    return;
+}
+
+if(!email.includes("@")){
+    showError("Invalid email Entered!!");
+    return;
+}
+
+if(!mobilePattern.test(mobile)){
+    showError("Mobile number must be of 10 digits!!");
+    return;
+}
+
+if(!regPattern.test(regno)){
+    showError("Register number format should be like: AB123");
+    return;
+}
+
+if(event == ""){
+    showError("Select the event!!");
+    return;
+}
+
+if(event == "Quiz"){
+    showError("Registrations closed for Quiz!!. Plz choose any other");
+    return;
+}
+
+if(ptype == ""){
+    showError("Select the participation type");
+    return;
+}
+
+if(ptype == "Team"){
+
+    if(teamname == ""){
+        showError("Enter the team name");
+        return;
+    }
+
+    if(teamsize < 2 || teamsize > 4){
+        showError("Team size must be between of 2 and 4");
+        return;
+    }
+}
+
+let duplicate = registrations.find(r => r.regno == regno && r.event == event);
+
+if(duplicate){
+    showError("Duplicate registration-already regestered");
+    return;
+}
+
+registrations.push({
+    name,
+    email,
+    mobile,
+    regno,
+    event
+});
+
+count++;
+document.getElementById("count").innerHTML = count;
+
+msg.innerHTML = "Registration Successful!";
+msg.className = "success";
+
+let div = document.createElement("div");
+div.className = "card";
+
+div.innerHTML = `
+<b>${name}</b><br>
+${regno}<br>
+${event}<br>
+${ptype}
+`;
+
+document.getElementById("participants").appendChild(div);
+
+document.getElementById("regForm").reset();
+
+});
+
+function showError(text){
+    let msg = document.getElementById("message");
+    msg.innerHTML = text;
+    msg.className = "error";
+}
+
+</script>
+
+</body>
+</html>

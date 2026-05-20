@@ -1,0 +1,141 @@
+
+<html >
+<head>
+   
+     <title>Feedback - Tech_Nova_2026</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>TECH_NOVA_2026</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="events.html">Events</a>
+        <a href="feedback.html">Feedback</a>
+    </nav>
+</header>
+
+<div class="container">
+
+<h2>Feedback form</h2>
+
+<form id="feedbackForm">
+
+<input type="text" id="fname" placeholder="Student name">
+
+<input type="text" id="freg" placeholder="Register number (eg: WE345)">
+
+<select id="fevent">
+    <option value="">Select Event</option>
+    <option>Hackathon</option>
+    <option>Paper Presentation</option>
+    <option>Robotics</option>
+    <option>Web Design</option>
+</select>
+
+<select id="rating">
+    <option value="">Rating</option>
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+    <option value="4">4</option>
+    <option value="5">5</option>
+</select>
+
+<textarea id="comments" placeholder="Enter_Comments"></textarea>
+
+<button type="submit">Submit feedback</button>
+
+</form>
+
+<p id="fmsg"></p>
+
+<h3>Average_rating: <span id="avg">0</span></h3>
+
+<div id="summary"></div>
+
+</div>
+
+<footer>
+    <p>Contact::tech2nova2026@gmail.com</p>
+</footer>
+
+<script>
+
+let totalRating = 0;
+let feedbackCount = 0;
+
+document.getElementById("feedbackForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let name = document.getElementById("fname").value.trim();
+let reg = document.getElementById("freg").value.trim();
+let event = document.getElementById("fevent").value;
+let rating = document.getElementById("rating").value;
+let comments = document.getElementById("comments").value.trim();
+
+let msg = document.getElementById("fmsg");
+
+msg.innerHTML = "";
+
+let regPattern = /^[A-Z]{2}[0-9]{3}$/;
+
+if(!regPattern.test(reg)){
+    showError("Invalid Register Number");
+    return;
+}
+
+if(event == ""){
+    showError("Select Event");
+    return;
+}
+
+if(rating == ""){
+    showError("Select Rating");
+    return;
+}
+
+if(comments.length < 20){
+    showError("Comments Minimum 20 Characters");
+    return;
+}
+
+msg.innerHTML = "Feedback Submitted!!!!";
+msg.className = "!!!success!!!!!";
+
+feedbackCount++;
+totalRating += Number(rating);
+
+document.getElementById("avg").innerHTML =
+(totalRating / feedbackCount).toFixed(1);
+
+let div = document.createElement("div");
+
+div.className = "card";
+
+div.innerHTML = `
+<b>${name}</b><br>
+${event}<br>
+Rating: ${rating}<br>
+${comments}
+`;
+
+document.getElementById("summary").appendChild(div);
+
+document.getElementById("feedbackForm").reset();
+
+});
+
+function showError(text){
+    let msg = document.getElementById("fmsg");
+    msg.innerHTML = text;
+    msg.className = "Error";
+}
+
+</script>
+
+</body>
+</html>
